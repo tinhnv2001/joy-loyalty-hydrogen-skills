@@ -12,7 +12,7 @@ argument-hint: "[store.myshopify.com]"
 compatibility: Requires a Shopify Hydrogen storefront (React Router 7, @shopify/hydrogen >= 2025.5), Node.js >= 18, npm/pnpm/yarn, the Joy Loyalty app installed on the store, and a working Customer Account API setup
 metadata:
   author: tinhnv2001
-  version: "1.2"
+  version: "1.3"
   short-description: "Install Joy Loyalty on a Shopify Hydrogen / Weaverse storefront"
 ---
 
@@ -148,6 +148,11 @@ to the cart and the applied-rewards list, inside the cart drawer or cart page. I
 finish this skill first, then follow the **`joy-headless-redeem-cart`** skill (dedicated fetcher
 key, cart action returning `cart`, cart fragment fields per Storefront API version).
 
+**Point calculator (`<JoyPointsCalculator/>`, 0.4.0+)** — "Earn X points" on the product page and for
+the cart total. If the user wants it, finish this skill first, then follow the
+**`joy-headless-points-calculator`** skill (Customer Account query in the root loader, Joy fragments,
+cart-level discount fields).
+
 ## 8. Loyalty Page
 
 **Plain Hydrogen** — a route (e.g. `pages.rewards.tsx` or `($locale).rewards.tsx`):
@@ -205,6 +210,7 @@ Member:
       flag → `customerAccount` is stubbed or the member got a cached guest document (§5, §10).
 - [ ] Points/tier match Joy admin; redeem → coupon auto-applied to cart (cart wiring) and drawer opens.
 - [ ] If `<JoyRedeemCart/>` is mounted: run the `joy-headless-redeem-cart` §7 checklist.
+- [ ] If `<JoyPointsCalculator/>` is mounted: run the `joy-headless-points-calculator` §7 checklist.
 - [ ] Switch locale (`/fr/...`) → Joy texts in that language.
 
 ## 13. Common errors → fixes

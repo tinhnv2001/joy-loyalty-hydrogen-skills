@@ -10,6 +10,7 @@ Works with **Claude Code** (default), **OpenAI Codex**, **Cursor**, **Grok** and
 |---|---|
 | [`joy-headless-install`](skills/joy-headless-install/SKILL.md) | Installs Joy into a Shopify Hydrogen storefront (optionally with Weaverse): env vars, root loader, CSP, personalized cache, `/api/joy-token`, `<JoyWidget/>`, cart wiring, Loyalty Page, Weaverse blocks, Oxygen deploy and verification. Also troubleshoots an existing integration. |
 | [`joy-headless-redeem-cart`](skills/joy-headless-redeem-cart/SKILL.md) | Adds the **Redeem in Cart** block (`<JoyRedeemCart/>`, `@joy-loyalty/hydrogen` 0.3.0+) to your cart drawer or cart page: dedicated cart fetcher, cart action that returns the cart, cart fragment fields for your Storefront API version, client cart store sync and verification. Run it after `joy-headless-install`. |
+| [`joy-headless-points-calculator`](skills/joy-headless-points-calculator/SKILL.md) | Adds the **Point calculator** (`<JoyPointsCalculator/>`, `@joy-loyalty/hydrogen` 0.4.0+) — "Earn X points" on the product page and for the cart total: Customer Account query in the root loader, Joy fragments in the product and cart queries, cart-level discount fields, mount and verification. Run it after `joy-headless-install`. |
 
 ## Prerequisites
 
@@ -51,17 +52,17 @@ npx skills add tinhnv2001/joy-loyalty-hydrogen-skills --list
 
 ```bash
 npx skills update -y
-npx skills remove joy-headless-install joy-headless-redeem-cart -a claude-code -y
+npx skills remove joy-headless-install joy-headless-redeem-cart joy-headless-points-calculator -a claude-code -y
 npx skills ls -a claude-code
 ```
 
-`update` only refreshes skills you already have. To get a skill added to this repo later (e.g. `joy-headless-redeem-cart`), run `npx skills add tinhnv2001/joy-loyalty-hydrogen-skills` again.
+`update` only refreshes skills you already have. To get a skill added to this repo later (e.g. `joy-headless-points-calculator`), run `npx skills add tinhnv2001/joy-loyalty-hydrogen-skills` again.
 
 ### git clone (no Skills CLI)
 
 ```bash
 git clone https://github.com/tinhnv2001/joy-loyalty-hydrogen-skills.git /tmp/joy-loyalty-hydrogen-skills
-cp -R /tmp/joy-loyalty-hydrogen-skills/skills/joy-headless-install /tmp/joy-loyalty-hydrogen-skills/skills/joy-headless-redeem-cart .claude/skills/
+cp -R /tmp/joy-loyalty-hydrogen-skills/skills/joy-headless-install /tmp/joy-loyalty-hydrogen-skills/skills/joy-headless-redeem-cart /tmp/joy-loyalty-hydrogen-skills/skills/joy-headless-points-calculator .claude/skills/
 ```
 
 Each `SKILL.md` must end up at `.claude/skills/<skill>/SKILL.md` (or the equivalent folder for your agent).
@@ -82,6 +83,14 @@ Add Redeem in Cart to the cart drawer (after Joy is installed):
 
 Or: *"Add the Joy Redeem in Cart block to my cart drawer."*
 
+Add the Point calculator to the product page and cart:
+
+```
+/joy-headless-points-calculator
+```
+
+Or: *"Add the Joy Point calculator to my product page and cart drawer."*
+
 The skill checks prerequisites first and stops if something is missing. It asks you to put the Headless secret in `.env` / Oxygen environment variables yourself and never writes it into code or commits.
 
 ## Common pitfalls the skill prevents
@@ -98,7 +107,8 @@ See §13 of [`SKILL.md`](skills/joy-headless-install/SKILL.md) for the full symp
 
 - Merchant guide: https://help.joy.so/settings/developers/headless/
 - Redeem in Cart (Hydrogen): https://help.joy.so/on-site-content/cart-drawer/redeem-in-cart-headless/
-- Developer docs: https://devdocs.joy.so/joy-headless-api/overview/ · https://devdocs.joy.so/joy-headless-api/redeem-in-cart/
+- Point calculator (Hydrogen): https://help.joy.so/on-site-content/product-page/point-calculator-headless/
+- Developer docs: https://devdocs.joy.so/joy-headless-api/overview/ · https://devdocs.joy.so/joy-headless-api/redeem-in-cart/ · https://devdocs.joy.so/joy-headless-api/points-calculator/
 - Packages: [`@joy-loyalty/hydrogen`](https://www.npmjs.com/package/@joy-loyalty/hydrogen), [`@joy-loyalty/sdk`](https://www.npmjs.com/package/@joy-loyalty/sdk), [`@joy-loyalty/weaverse-hydrogen`](https://www.npmjs.com/package/@joy-loyalty/weaverse-hydrogen)
 
 ## Changelog

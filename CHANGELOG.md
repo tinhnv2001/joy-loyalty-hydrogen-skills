@@ -1,5 +1,13 @@
 # Changelog
 
+## joy-headless-points-calculator 1.0 — 2026-11-16
+
+- New skill: add the Point calculator (`<JoyPointsCalculator/>`, `@joy-loyalty/hydrogen` 0.4.0+) to a Hydrogen product page and cart — prerequisites gate, Customer Account query in the root loader (never throws), Joy product/variant/cart-line fragments, required cart-level discount fields by Storefront API version, mount for `context="product"` / `"cart"`, CSP, verify checklist, troubleshooting and known limits.
+
+## joy-headless-install 1.3 — 2026-11-16
+
+- Points to `joy-headless-points-calculator` for the product page / cart points estimate.
+
 ## joy-headless-redeem-cart 1.0.1 — 2026-11-06
 
 - Fix: the block only sends `DiscountCodesUpdate` (no `LinesAdd`; Redeem in Cart has no free-product rewards).
