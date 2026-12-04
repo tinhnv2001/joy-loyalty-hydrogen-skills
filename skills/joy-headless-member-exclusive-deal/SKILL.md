@@ -191,8 +191,9 @@ export const components: HydrogenComponent[] = [/* existing */, ...joyComponents
   currency differs (or is unknown), amounts show with the shop's ISO code (e.g. "USD 50") and a
   **fixed-amount Member price is hidden**; a percentage Member price still shows, in the storefront
   currency.
-- Merchant HTML in deal texts is sanitized: scripts, `on*` handlers, `javascript:` links and iframes are
-  removed on headless.
+- **Per-deal Block text is plain text** (as on the theme block): HTML tags typed into it show
+  literally. Only the legacy shared intro renders HTML, sanitized on headless (scripts, `on*`
+  handlers, `javascript:` links and iframes are removed).
 
 ## 8. Verify (dev server, then the Oxygen preview)
 
@@ -237,5 +238,6 @@ message; it never throws into the page. Read the warning first (full list in the
 - **Product page only;** no cart or collection-page variant.
 - **Shop currency only:** amounts are not converted; fixed-amount Member price is hidden in other currencies.
 - **Products in more than 20 collections:** a deal that excludes collections is hidden for them.
-- **Sanitized texts:** scripts and click handlers in deal texts don't run on headless.
+- **Sanitized legacy intro:** scripts and click handlers in the shared intro (Design description /
+  call to action) don't run on headless. Per-deal Block text is plain text everywhere.
 - **No theme-editor preview mode;** where you mount decides placement.

@@ -78,12 +78,14 @@ All start with `[joy] JoyMemberExclusiveDeal: `. Each message is logged at most 
 
 - **Icon and style** from Joy admin → Member exclusive deal → Design (shared by all deals).
 - **Intro** (store-level description + call to action from Design) — only while at least one visible
-  deal is a legacy deal with no per-deal block text. Call to action for guests only.
+  deal is a legacy deal with no per-deal block text. Call to action for guests only. Rendered as HTML
+  after sanitizing (scripts, `on*` handlers, `javascript:` links and iframes removed).
 - **Per deal:** the deal name; its **Block text** description (`{{value}}` = the percentage, or the
   fixed amount in shop currency); its Action text as a Sign-in link (guests only, hidden when empty);
   **Member price** (see below); remaining spots with a progress bar (per-customer cap, or total usage
   limit); "Ends in …" for fixed end dates; quantity-rule rows; per-customer limit; minimum order
-  amount / quantity lines.
+  amount / quantity lines. Block text (description, Action text, remaining spots) renders as plain
+  text: HTML tags show literally, as on the theme block.
 
 ## Member price
 
