@@ -1,5 +1,13 @@
 # Changelog
 
+## joy-headless-member-exclusive-deal 1.0 — 2026-12-04
+
+- New skill: add the Member exclusive deal (`<JoyMemberExclusiveDeal/>`, `@joy-loyalty/hydrogen` 0.5.0+ with `@joy-loyalty/sdk` 0.4.0+; Weaverse block `JoyMemberExclusiveDeal` in `@joy-loyalty/weaverse-hydrogen` 0.3.0+) to a Hydrogen product page — prerequisites gate (Ultimate plan, release on npm), `isLoggedIn` in the root loader, Joy product/variant fields in the product query, mount or Weaverse registration, guest/member behaviour, per-deal text, Member price and shop-currency rules, verify checklist, console-warning troubleshooting and known limits.
+
+## joy-headless-install 1.4 — 2026-12-04
+
+- Points to `joy-headless-member-exclusive-deal` for the product-page deal block; notes the 0.5.0 requirement and the Weaverse `joy-member-exclusive-deal` block (registered manually).
+
 ## joy-headless-points-calculator 1.0 — 2026-11-16
 
 - New skill: add the Point calculator (`<JoyPointsCalculator/>`, `@joy-loyalty/hydrogen` 0.4.0+) to a Hydrogen product page and cart — prerequisites gate, Customer Account query in the root loader (never throws), Joy product/variant/cart-line fragments, required cart-level discount fields by Storefront API version, mount for `context="product"` / `"cart"`, CSP, verify checklist, troubleshooting and known limits.
