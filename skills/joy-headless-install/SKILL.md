@@ -12,7 +12,7 @@ argument-hint: "[store.myshopify.com]"
 compatibility: Requires a Shopify Hydrogen storefront (React Router 7, @shopify/hydrogen >= 2025.5), Node.js >= 18, npm/pnpm/yarn, the Joy Loyalty app installed on the store, and a working Customer Account API setup
 metadata:
   author: tinhnv2001
-  version: "1.3"
+  version: "1.4"
   short-description: "Install Joy Loyalty on a Shopify Hydrogen / Weaverse storefront"
 ---
 
@@ -52,7 +52,8 @@ Then confirm:
    `shop.loyaltyPageVersion === 'v2'` (Loyalty Page V2 enabled in Joy admin). Otherwise it renders nothing.
 3. **Package version.** Use the latest from npm (`@joy-loyalty/hydrogen` ≥ 0.2.1 loads the widget
    core from `https://api.joy.so`; on 0.2.0 set `JOY_WIDGET_ASSET_URL=https://api.joy.so`). The cart
-   drawer block `<JoyRedeemCart/>` needs **0.3.0** or later.
+   drawer block `<JoyRedeemCart/>` needs **0.3.0** or later; the product-page `<JoyMemberExclusiveDeal/>`
+   needs **0.5.0** or later.
 
 ## 1. Prerequisites and where values come from
 
@@ -153,6 +154,11 @@ the cart total. If the user wants it, finish this skill first, then follow the
 **`joy-headless-points-calculator`** skill (Customer Account query in the root loader, Joy fragments,
 cart-level discount fields).
 
+**Member exclusive deal (`<JoyMemberExclusiveDeal/>`, 0.5.0+)** — the Member exclusive deals that cover
+a product, on the product page (guest Sign-in teaser, member deals, Member price). If the user wants it,
+finish this skill first, then follow the **`joy-headless-member-exclusive-deal`** skill (`isLoggedIn` in
+the root loader, Joy product/variant fields, Weaverse block `JoyMemberExclusiveDeal`).
+
 ## 8. Loyalty Page
 
 **Plain Hydrogen** — a route (e.g. `pages.rewards.tsx` or `($locale).rewards.tsx`):
@@ -173,6 +179,7 @@ export const components = [ ...existing, ...joyComponents /*, JoyLoyaltyWidget (
 - `joyComponents` contains **only** `joy-loyalty-page` ("Joy — Loyalty Page", setting `sectionId`: `all` or one of 15 sections).
   0.2.0 removed 8 old blocks (`joy-vip-tiers`, `joy-ways-to-earn`, ...); pages using them stop rendering — re-add Loyalty Page.
 - `joy-loyalty-widget` ("Joy — Loyalty Launcher") is exported but NOT in `joyComponents`; register it explicitly only if you want an in-page launcher block. Don't combine it with `<JoyWidget/>` in root unless intentional (two launchers).
+- `JoyMemberExclusiveDeal` ("Joy — Member exclusive deal", 0.3.0+) is exported but NOT in `joyComponents`: it only works on product routes. Register it explicitly with the `joy-headless-member-exclusive-deal` skill.
 - Block loaders read `weaverse.env.JOY_API_URL / JOY_SHOP_DOMAIN / JOY_WIDGET_ASSET_URL`; missing → Studio shows "Set the JOY_API_URL and JOY_SHOP_DOMAIN...".
 - The block can't reach your cart: wrap `<main>` children in `<JoyProvider cart={cart} onCartUpdated={syncCart} onOpenCartDrawer={openDrawer}>`; otherwise it falls back to `root.cart`, then self-loads `/cart`.
 - Allow Weaverse Studio hosts in CSP and exclude preview params (`weaverseHost`, `isDesignMode`, `__revisionId`, ...) from full-page caching.
@@ -211,6 +218,7 @@ Member:
 - [ ] Points/tier match Joy admin; redeem → coupon auto-applied to cart (cart wiring) and drawer opens.
 - [ ] If `<JoyRedeemCart/>` is mounted: run the `joy-headless-redeem-cart` §7 checklist.
 - [ ] If `<JoyPointsCalculator/>` is mounted: run the `joy-headless-points-calculator` §7 checklist.
+- [ ] If `<JoyMemberExclusiveDeal/>` is mounted: run the `joy-headless-member-exclusive-deal` §8 checklist.
 - [ ] Switch locale (`/fr/...`) → Joy texts in that language.
 
 ## 13. Common errors → fixes

@@ -12,7 +12,7 @@ For package versions 0.2.x.
 | `@joy-loyalty/hydrogen/provider`, `/token`, `/points`, `/money`, `/image`, `/social-earn`, `/facebook-ref-link`, `/metafield-blob`, `/place-order-scope` | Sub-modules |
 | `@joy-loyalty/hydrogen/routes/joy-token` \| `/joy-place-order-scope` \| `/joy-products` | Resource-route `loader`s |
 | `@joy-loyalty/sdk` (`.`, `/server`, `/client`, `/ports`, `/widget-contracts`, `/loyalty-page-contracts`, `/headless-loyalty-page-client`, `/host`) | Low-level API client — not needed for a standard install |
-| `@joy-loyalty/weaverse-hydrogen` | `joyComponents`, `JoyLoyaltyPage` (block module), `JoyLoyaltyWidget` (block module), `JoyProvider`, `useJoyConfig`, `useJoyCustomer`, `getJoyToken`, `clearJoyToken`, `DEFAULT_TOKEN_ROUTE` |
+| `@joy-loyalty/weaverse-hydrogen` | `joyComponents`, `JoyLoyaltyPage` (block module), `JoyLoyaltyWidget` (block module), `JoyMemberExclusiveDeal` (block module, 0.3.0+), `JoyProvider`, `useJoyConfig`, `useJoyCustomer`, `getJoyToken`, `clearJoyToken`, `DEFAULT_TOKEN_ROUTE` |
 | `@joy-loyalty/weaverse-hydrogen/routes/joy-token` \| `/joy-place-order-scope` | Re-exports of the `@joy-loyalty/hydrogen` routes |
 
 ## Env vars
@@ -134,3 +134,4 @@ Optional context for blocks: `apiUrl`, `tokenRoute`, `loginUrl`, `locale`, `shop
 |---|---|---|
 | `joy-loyalty-page` ("Joy — Loyalty Page") | `joyComponents` | `sectionId` select, default `all`. Loader env: `JOY_API_URL`, `JOY_SHOP_DOMAIN`, `JOY_WIDGET_ASSET_URL`. Reads root loader `joy` + `cart`, `JoyProvider` cart handlers. |
 | `joy-loyalty-widget` ("Joy — Loyalty Launcher") | manual (`JoyLoyaltyWidget`) | `launcherLabel` 'Rewards', `panelHeading` 'Your rewards', `pointsLabel` 'points', `viewRewardsLabel` 'View rewards', `loyaltyPageUrl` '/pages/rewards', `loginLabel` 'Log in', `loginUrl` '/account', `position` 'bottom-right', `accentColor`. |
+| `joy-member-exclusive-deal` ("Joy — Member exclusive deal", 0.3.0+) | manual (`JoyMemberExclusiveDeal`) | `align` select `left` \| `center` \| `right`, default `left`. Loader env: `JOY_API_URL`, `JOY_SHOP_DOMAIN`, `JOY_WIDGET_ASSET_URL`. Reads root loader `joy` + `isLoggedIn`, and `product` / `product.selectedOrFirstAvailableVariant` from the product route loader. Product routes only; see `joy-headless-member-exclusive-deal`. |
