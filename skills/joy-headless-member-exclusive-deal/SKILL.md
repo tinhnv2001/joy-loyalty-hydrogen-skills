@@ -21,7 +21,7 @@ metadata:
 # Add the Joy Member exclusive deal to a Hydrogen product page
 
 > **Goal:** mount `<JoyMemberExclusiveDeal/>` on the product page so shoppers see the Member exclusive
-> deals that cover the product: guests get a teaser with a **Sign in** link, signed-in members get the
+> deals that cover the product: guests get a teaser whose sign-in link is the deal's **Action text** (default "Join us now"), signed-in members get the
 > deals they qualify for, and a **Member price** for the selected variant when the deal allows it.
 > Deals, dates, limits, texts and design come from Joy admin → **Membership → Member exclusive deal**,
 > the same settings as the Online Store theme block. Nothing is styled in code. These are automatic
@@ -197,8 +197,8 @@ export const components: HydrogenComponent[] = [/* existing */, ...joyComponents
 
 ## 8. Verify (dev server, then the Oxygen preview)
 
-- [ ] Guest (incognito), a product covered by an active deal → the deal shows with a **Sign in** link.
-- [ ] Click **Sign in** → the (locale-prefixed) login page.
+- [ ] Guest (incognito), a product covered by an active deal → the deal shows with its **Action text** as a sign-in link.
+- [ ] Click that link → the (locale-prefixed) login page.
 - [ ] Signed in as a member → the deal copy shows without the Sign-in link and matches the same
       product on the Online Store theme (if the store has one).
 - [ ] A percentage deal on a product → **Member price** shows for the selected variant; change the
